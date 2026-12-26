@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAYA Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080817;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;
+}
+header{padding:25px;color:#c9a7ff;font-size:30px;font-weight:bold}
+.sub{color:#999;font-size:13px}
+.avatar{
+ width:210px;height:210px;border-radius:50%;
+ margin:35px auto 20px;
+ background:radial-gradient(circle,#bd9aff,#5734a0 55%,#11112a 75%);
+ box-shadow:0 0 35px #985bff;
+ display:flex;align-items:center;justify-content:center;
+ font-size:105px;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{box-shadow:0 0 60px #c18aff}}
+h2{color:#d4baff}
+#status{color:#aaa;margin:15px}
+button{
+ background:linear-gradient(120deg,#713de4,#a15bfa);
+ color:white;border:0;border-radius:30px;
+ padding:15px 25px;margin:8px;font-size:16px;
+}
+button:active{transform:scale(.96)}
+.panel{
+ background:#17172c;border:1px solid #393054;
+ border-radius:18px;margin:20px;padding:18px;
+}
+input{
+ width:90%;padding:14px;border-radius:20px;
+ border:1px solid #8061bc;background:#24243b;color:white;
+}
+footer{color:#777;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>MAYA</header>
+<div class="sub">YOUR PERSONAL SMART ASSISTANT</div>
+
+<div class="avatar" id="face">👩🏻</div>
+<h2>Hello! मैं MAYA हूँ ❤️</h2>
+<div id="status">आपकी मदद के लिए तैयार हूँ।</div>
+
+<button onclick="startListening()">🎤 बोलकर बताएं</button>
+<button onclick="speak('जी सर, मैं आपकी मदद के लिए तैयार हूँ।')">
+🔊 MAYA से बात करें
+</button>
+
+<div class="panel">
+<h3>मुझसे कुछ भी पूछें</h3>
+<input id="question" placeholder="यहाँ अपना सवाल लिखें">
+<br><br>
+<button onclick="ask()">पूछें</button>
+</div>
+
+<div class="panel">
+<h3>Quick Actions</h3>
+<button onclick="openApp('https://youtube.com')">YouTube</button>
+<button onclick="openApp('https://instagram.com')">Instagram</button>
+<button onclick="openApp('https://google.com')">Google</button>
+</div>
+
+<footer>Created by Akash Kumar Verma</footer>
+
+<script>
+function speak(message){
+ const speech=new SpeechSynthesisUtterance(message);
+ speech.lang="hi-IN";
+ speech.rate=0.9;
+ const voices=speechSynthesis.getVoices();
+ const female=voices.find(v=>
+  /female|zira|samantha|google.*hindi/i.test(v.name)
+ );
+ if(female) speech.voice=female;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(speech);
+ document.getElementById("status").innerText="MAYA बोल रही है...";
+}
+
+function startListening(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  document.getElementById("status").innerText=
+  "इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
+  return;
+ }
+ const rec=new SR();
+ rec.lang="hi-IN";
+ rec.interimResults=false;
+ document.getElementById("status").innerText="मैं सुन रही हूँ...";
+ rec.onresult=e=>{
+  document.getElementById("question").value=
+  e.results[0][0].transcript;
+  ask();
+ };
+ rec.onerror=()=>{
+  document.getElementById("status").innerText="फिर से बोलकर कोशिश करें।";
+ };
+ rec.onend=()=>{
+  if(document.getElementById("status").innerText==="मैं सुन रही हूँ...")
+   document.getElementById("status").innerText="सुनना बंद हुआ।";
+ };
+ rec.start();
+}
+
+function ask(){
+ const q=document.getElementById("question").value.trim();
+ if(!q)return;
+ const command=q.toLowerCase();
+ if(command.includes("youtube")){
+  speak("जी सर, YouTube खोल रही हूँ।");
+  setTimeout(()=>openApp("https://youtube.com"),1200);
+ }else if(command.includes("instagram")){
+  speak("Instagram खोल रही हूँ।");
+  setTimeout(()=>openApp("https://instagram.com"),1200);
+ }else if(command.includes("google")){
+  speak("Google खोल रही हूँ।");
+  setTimeout(()=>openApp("https://google.com"),1200);
+ }else{
+  speak("जी सर, आपका सवाल है: "+q+
+  "। इसका पूरा जवाब देने के लिए मुझे AI सेवा से जोड़ना होगा।");
+ }
+}
+
+function openApp(url){
+ window.open(url,"_blank");
+}
+</script>
+</body>
+</html>
