@@ -115,32 +115,30 @@ function startListening(){
 }
 
 
+
 function ask(){
- const q=document.getElementById("question").value.trim();
- if(!q)return;
+ const q=document.getElementById("question").value.trim().toLowerCase();
 
- const command=q.toLowerCase();
-
- if(command.includes("youtube") || command.includes("यूट्यूब")){
+ if(q.includes("youtube") || q.includes("यूट्यूब")){
   speak("जी सर, YouTube खोल रही हूँ।");
   setTimeout(()=>{
    window.location.href="https://www.youtube.com/";
-  },1500);
-
- }else if(command.includes("instagram") || command.includes("इंस्टाग्राम")){
+  },1800);
+ }
+ else if(q.includes("instagram") || q.includes("इंस्टाग्राम")){
   speak("जी सर, Instagram खोल रही हूँ।");
   setTimeout(()=>{
    window.location.href="https://www.instagram.com/";
-  },1500);
-
- }else if(command.includes("google") || command.includes("गूगल")){
+  },1800);
+ }
+ else if(q.includes("google") || q.includes("गूगल")){
   speak("जी सर, Google खोल रही हूँ।");
   setTimeout(()=>{
    window.location.href="https://www.google.com/";
-  },1500);
-
- }else{
-  speak("जी सर, आपका आदेश समझ गई हूँ।");
+  },1800);
+ }
+ else{
+  speak("जी सर, इस सवाल का जवाब देने के लिए मुझे AI Brain से जोड़ना होगा।");
  }
 }
 
