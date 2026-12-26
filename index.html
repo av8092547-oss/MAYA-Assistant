@@ -4,43 +4,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAYA Assistant</title>
+<title>MAYA - Personal Assistant</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:#080817;color:white;
  font-family:Arial,sans-serif;text-align:center;
- min-height:100vh;
+ padding:20px 15px;min-height:100vh;
 }
-header{padding:25px;color:#c9a7ff;font-size:30px;font-weight:bold}
-.sub{color:#999;font-size:13px}
+header{font-size:34px;font-weight:bold;color:#c99aff;margin:12px}
+.sub{color:#999;font-size:14px;margin:25px}
 .avatar{
  width:210px;height:210px;border-radius:50%;
  margin:35px auto 20px;
- background:radial-gradient(circle,#bd9aff,#5734a0 55%,#11112a 75%);
+ background:radial-gradient(circle,#bd69ff,#5734a0 55%,#11112a 75%);
  box-shadow:0 0 35px #985bff;
  display:flex;align-items:center;justify-content:center;
- font-size:105px;
- animation:glow 2s infinite alternate;
+ font-size:105px;animation:glow 2s infinite alternate;
 }
 @keyframes glow{to{box-shadow:0 0 60px #c18aff}}
 h2{color:#d4baff}
-#status{color:#aaa;margin:15px}
+#status{color:#aaa;margin:15px;min-height:24px}
 button{
  background:linear-gradient(120deg,#713de4,#a15bfa);
  color:white;border:0;border-radius:30px;
- padding:15px 25px;margin:8px;font-size:16px;
+ padding:15px 22px;margin:8px;font-size:16px;
 }
-button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
 .panel{
  background:#17172c;border:1px solid #393054;
- border-radius:18px;margin:20px;padding:18px;
+ border-radius:18px;margin:20px 0;padding:20px;
 }
 input{
- width:90%;padding:14px;border-radius:20px;
- border:1px solid #8061bc;background:#24243b;color:white;
+ width:95%;padding:15px;border-radius:20px;
+ border:1px solid #8061bc;background:#24243b;
+ color:white;font-size:16px;
 }
-footer{color:#777;font-size:11px;padding:20px}
+#answer{
+ white-space:pre-wrap;line-height:1.6;
+ text-align:left;color:#eee;
+}
+footer{color:#777;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
@@ -49,103 +53,135 @@ footer{color:#777;font-size:11px;padding:20px}
 <div class="sub">YOUR PERSONAL SMART ASSISTANT</div>
 
 <div class="avatar" id="face">👩🏻</div>
+
 <h2>Hello! मैं MAYA हूँ ❤️</h2>
 <div id="status">आपकी मदद के लिए तैयार हूँ।</div>
 
 <button onclick="startListening()">🎤 बोलकर बताएं</button>
-<button onclick="speak('जी सर, मैं आपकी मदद के लिए तैयार हूँ।')">
+<button onclick="speak('नमस्ते आकाश जी, मैं आपकी मदद के लिए तैयार हूँ।')">
 🔊 MAYA से बात करें
 </button>
 
 <div class="panel">
 <h3>मुझसे कुछ भी पूछें</h3>
-<input id="question" placeholder="यहाँ अपना सवाल लिखें">
-<br><br>
-<button onclick="ask()">पूछें</button>
+<input id="question" placeholder="यहाँ अपना सवाल लिखें"
+onkeydown="if(event.key==='Enter')ask()">
+<br>
+<button id="askBtn" onclick="ask()">पूछें</button>
+<div id="answer"></div>
 </div>
 
 <div class="panel">
 <h3>Quick Actions</h3>
-<button onclick="openApp('https://youtube.com')">YouTube</button>
-<button onclick="openApp('https://instagram.com')">Instagram</button>
-<button onclick="openApp('https://google.com')">Google</button>
+<button onclick="openApp('https://www.youtube.com')">YouTube</button>
+<button onclick="openApp('https://www.instagram.com')">Instagram</button>
+<button onclick="openApp('https://www.google.com')">Google</button>
+<button onclick="openApp('https://www.facebook.com')">Facebook</button>
 </div>
 
-<footer>Created by Akash Kumar Verma</footer>
+<footer>Created by Akash Kumar Verma ❤️</footer>
 
 <script>
+const API_URL =
+"https://maya-brain.av791448.workers.dev";
+
 function speak(message){
+ if(!('speechSynthesis' in window)){
+  document.getElementById("status").innerText="Voice उपलब्ध नहीं है";
+  return;
+ }
+
+ speechSynthesis.cancel();
+
  const speech=new SpeechSynthesisUtterance(message);
  speech.lang="hi-IN";
- speech.rate=0.9;
+ speech.rate=0.92;
+ speech.pitch=1.08;
+
  const voices=speechSynthesis.getVoices();
  const female=voices.find(v=>
-  /female|zira|samantha|google.*hindi/i.test(v.name)
+ /female|zira|samantha|google.*hindi|heera/i.test(v.name)
+ && /hi|en/i.test(v.lang)
  );
+
  if(female) speech.voice=female;
- speechSynthesis.cancel();
+
  speechSynthesis.speak(speech);
  document.getElementById("status").innerText="MAYA बोल रही है...";
+ speech.onend=()=>{
+  document.getElementById("status").innerText="मैं सुन रही हूँ।";
+ };
+}
+
+async function ask(){
+ const input=document.getElementById("question");
+ const answer=document.getElementById("answer");
+ const btn=document.getElementById("askBtn");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ btn.disabled=true;
+ answer.innerText="MAYA सोच रही है...";
+ document.getElementById("status").innerText="जवाब तैयार हो रहा है...";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "Server error");
+  }
+
+  if(!data.reply)throw new Error("जवाब नहीं मिला");
+
+  answer.innerText=data.reply;
+  speak(data.reply);
+
+ }catch(error){
+  answer.innerText="माफ कीजिए, अभी जवाब नहीं मिल पाया। "+error.message;
+  document.getElementById("status").innerText="कनेक्शन जाँचें।";
+ }finally{
+  btn.disabled=false;
+ }
 }
 
 function startListening(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
  if(!SR){
   document.getElementById("status").innerText=
   "इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
   return;
  }
+
  const rec=new SR();
  rec.lang="hi-IN";
  rec.interimResults=false;
- document.getElementById("status").innerText="मैं सुन रही हूँ...";
- rec.onresult=e=>{
+ rec.onstart=()=>{
+  document.getElementById("status").innerText="मैं सुन रही हूँ...";
+ };
+ rec.onresult=(event)=>{
   document.getElementById("question").value=
-  e.results[0][0].transcript;
+  event.results[0][0].transcript;
   ask();
  };
  rec.onerror=()=>{
-  document.getElementById("status").innerText="फिर से बोलकर कोशिश करें।";
- };
- rec.onend=()=>{
-  if(document.getElementById("status").innerText==="मैं सुन रही हूँ...")
-   document.getElementById("status").innerText="सुनना बंद हुआ।";
+  document.getElementById("status").innerText="माइक की अनुमति जाँचें।";
  };
  rec.start();
 }
 
-
-
-function ask(){
- const q=document.getElementById("question").value.trim().toLowerCase();
-
- if(q.includes("youtube") || q.includes("यूट्यूब")){
-  speak("जी सर, YouTube खोल रही हूँ।");
-  setTimeout(()=>{
-   window.location.href="https://www.youtube.com/";
-  },1800);
- }
- else if(q.includes("instagram") || q.includes("इंस्टाग्राम")){
-  speak("जी सर, Instagram खोल रही हूँ।");
-  setTimeout(()=>{
-   window.location.href="https://www.instagram.com/";
-  },1800);
- }
- else if(q.includes("google") || q.includes("गूगल")){
-  speak("जी सर, Google खोल रही हूँ।");
-  setTimeout(()=>{
-   window.location.href="https://www.google.com/";
-  },1800);
- }
- else{
-  speak("जी सर, इस सवाल का जवाब देने के लिए मुझे AI Brain से जोड़ना होगा।");
- }
-}
-
-
 function openApp(url){
  window.open(url,"_blank");
 }
+
+speechSynthesis.onvoiceschanged=()=>{};
 </script>
 </body>
 </html>
