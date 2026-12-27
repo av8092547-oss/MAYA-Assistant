@@ -121,6 +121,8 @@ async function ask() {
   const btn = document.getElementById("askBtn");
 
   const message = input.value.trim();
+ const sessionId = localStorage.getItem("maya_session_id") || crypto.randomUUID();
+localStorage.setItem("maya_session_id", sessionId);
   if (!message) return;
 
   btn.disabled = true;
@@ -138,7 +140,7 @@ async function ask() {
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ message }),
+          body: JSON.stringify({ message, sessionId }),
           signal: AbortSignal.timeout(30000)
         });
 
