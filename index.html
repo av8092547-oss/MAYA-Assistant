@@ -175,37 +175,7 @@ async function ask() {
   }
 }
 
- if(!message)return;
-
- btn.disabled=true;
- answer.innerText="MAYA सोच रही है...";
- document.getElementById("status").innerText="जवाब तैयार हो रहा है...";
-
- try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message})
-  });
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error || "Server error");
-  }
-
-  if(!data.reply)throw new Error("जवाब नहीं मिला");
-
-  answer.innerText=data.reply;
-  speak(data.reply);
-
- }catch(error){
-  answer.innerText="माफ कीजिए, अभी जवाब नहीं मिल पाया। "+error.message;
-  document.getElementById("status").innerText="कनेक्शन जाँचें।";
- }finally{
-  btn.disabled=false;
- }
-}
+ 
 
 function startListening(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
