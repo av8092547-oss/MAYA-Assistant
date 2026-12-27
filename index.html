@@ -124,6 +124,39 @@ async function ask() {
  const sessionId = localStorage.getItem("maya_session_id") || crypto.randomUUID();
 localStorage.setItem("maya_session_id", sessionId);
   if (!message) return;
+ 
+// MAYA Expense Commands
+const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
+
+if (expenseWords.some(word => message.includes(word))) {
+  const match = message.match(/(\d+(?:\.\d+)?)/);
+
+  if (match) {
+    const amount = Number(match[1]);
+    const item = message
+      .replace(match[0], "")
+      .replace(/रुपये|रुपया|रु|₹|पर|आज|खर्च|हुए|हुआ|किया|किए/g, "")
+      .trim() || "अन्य खर्च";
+
+    saveExpense(amount, item);
+
+    const reply = `${item} पर ₹${amount} का खर्च सेव हो गया। आज तक कुल खर्च ₹${getTotalExpense()} है।`;
+
+    answer.innerText = reply;
+    speak(reply);
+    return;
+  }
+}
+
+if (
+  message.includes("कुल खर्च") ||
+  message.includes("खर्च की लिस्ट") ||
+  message.includes("खर्च बताओ")
+) {
+  showExpenses();
+  return;
+}
+
 
   btn.disabled = true;
   answer.innerText = "";
@@ -208,7 +241,49 @@ function startListening(){
 function openApp(url){
  window.open(url,"_blank");
 }
+// MAYA Expense Tracker
+const expenseKey = "maya_expenses";
 
+function saveExpense(amount, item) {
+  let expenses = JSON.parse(
+    localStorage.getItem(expenseKey) || "[]"
+  );
+
+  expenses.push({
+    amount: Number(amount),
+    item: item,
+    date: new Date().toISOString()
+  });
+
+  localStorage.setItem(expenseKey, JSON.stringify(expenses));
+}
+ function getTotalExpense() {
+  const expenses = JSON.parse(
+    localStorage.getItem(expenseKey) || "[]"
+  );
+
+  return expenses.reduce(
+    (total, expense) => total + expense.amount,
+    0
+  );
+ }
+ function showExpenses() {
+  const expenses = JSON.parse(
+    localStorage.getItem(expenseKey) || "[]"
+  );
+
+  const total = getTotalExpense();
+
+  const list = expenses.map(e =>
+    e.item + ": ₹" + e.amount
+  ).join("\n");
+
+  alert(
+    "MAYA खर्च रिपोर्ट\n\n" +
+    (list || "अभी कोई खर्च दर्ज नहीं है") +
+    "\n\nकुल खर्च: ₹" + total
+  );
+ }
 speechSynthesis.onvoiceschanged=()=>{};
 </script>
 </body>
