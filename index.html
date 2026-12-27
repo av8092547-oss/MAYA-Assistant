@@ -157,7 +157,34 @@ if (
   return;
 }
 
+// MAYA Routine Commands
+if (
+  message.includes("याद रखना") ||
+  message.includes("रूटीन में जोड़ो") ||
+  message.includes("routine में जोड़ो")
+) {
+  const task = message
+    .replace(/मुझे|याद रखना|रूटीन में जोड़ो|routine में जोड़ो/g, "")
+    .trim();
 
+  if (task) {
+    saveRoutine(task, "Daily");
+
+    const reply = `${task} आपकी Routine में सेव कर दिया है।`;
+    answer.innerText = reply;
+    speak(reply);
+    return;
+  }
+}
+
+if (
+  message.includes("रूटीन दिखाओ") ||
+  message.includes("आज के काम दिखाओ") ||
+  message.includes("मेरी रूटीन")
+) {
+  showRoutines();
+  return;
+}
   btn.disabled = true;
   answer.innerText = "";
   document.getElementById("status").innerText =
@@ -283,6 +310,41 @@ function saveExpense(amount, item) {
     (list || "अभी कोई खर्च दर्ज नहीं है") +
     "\n\nकुल खर्च: ₹" + total
   );
+ }
+ // MAYA Daily Routine Tracker
+const routineKey = "maya_daily_routine";
+
+function saveRoutine(task, time) {
+  let routines = JSON.parse(
+    localStorage.getItem(routineKey) || "[]"
+  );
+
+  routines.push({
+    task: task,
+    time: time,
+    done: false
+  });
+
+  localStorage.setItem(
+    routineKey,
+    JSON.stringify(routines)
+  );
+}
+ function showRoutines() {
+  const routines = JSON.parse(
+    localStorage.getItem(routineKey) || "[]"
+  );
+
+  if (routines.length === 0) {
+    alert("अभी कोई Routine सेव नहीं है।");
+    return;
+  }
+
+  const list = routines.map((r, i) =>
+    `${i + 1}. ${r.task} - ${r.time} ${r.done ? "✅" : "⏳"}`
+  ).join("\n");
+
+  alert("MAYA Daily Routine\n\n" + list);
  }
 speechSynthesis.onvoiceschanged=()=>{};
 </script>
