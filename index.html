@@ -185,6 +185,45 @@ if (
   showRoutines();
   return;
 }
+ // MAYA Workout Commands
+if (
+  message.includes("मिनट") ||
+  message.includes("push-ups") ||
+  message.includes("पुशअप") ||
+  message.includes("किलोमीटर")
+) {
+  const match = message.match(/\d+/);
+
+  if (match) {
+    const value = Number(match[0]);
+    let activity = "Exercise";
+    let unit = "मिनट";
+
+    if (message.includes("push-ups") || message.includes("पुशअप")) {
+      activity = "Push-ups";
+      unit = "बार";
+    } else if (message.includes("किलोमीटर")) {
+      activity = "Running";
+      unit = "किलोमीटर";
+    }
+
+    saveWorkout(activity, value, unit);
+
+    const reply = `${activity} का रिकॉर्ड सेव हो गया।`;
+    answer.innerText = reply;
+    speak(reply);
+    return;
+  }
+}
+
+if (
+  message.includes("वर्कआउट दिखाओ") ||
+  message.includes("आज का workout") ||
+  message.includes("मेरी exercise दिखाओ")
+) {
+  showWorkouts();
+  return;
+}
   btn.disabled = true;
   answer.innerText = "";
   document.getElementById("status").innerText =
@@ -345,6 +384,42 @@ function saveRoutine(task, time) {
   ).join("\n");
 
   alert("MAYA Daily Routine\n\n" + list);
+ }
+ // MAYA Workout Tracker
+const workoutKey = "maya_workouts";
+
+function saveWorkout(activity, value, unit) {
+  let workouts = JSON.parse(
+    localStorage.getItem(workoutKey) || "[]"
+  );
+
+  workouts.push({
+    activity: activity,
+    value: Number(value),
+    unit: unit,
+    date: new Date().toISOString()
+  });
+
+  localStorage.setItem(
+    workoutKey,
+    JSON.stringify(workouts)
+  );
+}
+ function showWorkouts() {
+  const workouts = JSON.parse(
+    localStorage.getItem(workoutKey) || "[]"
+  );
+
+  if (workouts.length === 0) {
+    alert("अभी कोई Workout सेव नहीं है।");
+    return;
+  }
+
+  const list = workouts.map((w, i) =>
+    `${i + 1}. ${w.activity}: ${w.value} ${w.unit}`
+  ).join("\n");
+
+  alert("MAYA Workout Report\n\n" + list);
  }
 speechSynthesis.onvoiceschanged=()=>{};
 </script>
