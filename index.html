@@ -289,6 +289,41 @@ if (
   showRoutines();
   return;
 }
+ // MAYA Personal Manager
+if (
+  message.includes("काम जोड़ो") ||
+  message.includes("याद रखना") ||
+  message.includes("मुझे याद दिलाओ")
+) {
+  const task = message
+    .replace("काम जोड़ो", "")
+    .replace("याद रखना", "")
+    .replace("मुझे याद दिलाओ", "")
+    .trim();
+
+  if (task) {
+    let tasks = JSON.parse(localStorage.getItem("maya_manager_tasks") || "[]");
+    tasks.push(task);
+    localStorage.setItem("maya_manager_tasks", JSON.stringify(tasks));
+
+    answer.innerText = "जी, आपका काम सेव कर लिया है: " + task;
+    speak("जी, आपका काम सेव कर लिया है");
+    return;
+  }
+}
+
+if (
+  message.includes("मेरे काम दिखाओ") ||
+  message.includes("मेरे काम बताओ")
+) {
+  const tasks = JSON.parse(localStorage.getItem("maya_manager_tasks") || "[]");
+  answer.innerText = tasks.length
+    ? "आपके सेव किए हुए काम:\n" + tasks.map((t, i) => (i + 1) + ". " + t).join("\n")
+    : "अभी कोई काम सेव नहीं है।";
+
+  speak(answer.innerText);
+  return;
+}
  // MAYA Workout Commands
 if (
   message.includes("मिनट") ||
