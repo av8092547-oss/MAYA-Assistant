@@ -153,6 +153,48 @@ localStorage.setItem("maya_session_id", sessionId);
     return;
   }
 
+  // MAYA More App Controls
+
+  if (command.includes("maps") || command.includes("मैप")) {
+    window.location.href = "intent://maps.google.com/#Intent;scheme=https;package=com.google.android.apps.maps;end";
+    return;
+  }
+
+  if (command.includes("chrome")) {
+    window.location.href = "intent://www.google.com/#Intent;scheme=https;package=com.android.chrome;end";
+    return;
+  }
+
+  if (command.includes("gmail")) {
+    window.location.href = "intent://mail.google.com/#Intent;scheme=https;package=com.google.android.gm;end";
+    return;
+  }
+
+  if (command.includes("google pay") || command.includes("गूगल पे")) {
+    window.location.href = "intent://#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end";
+    return;
+  }
+
+  if (command.includes("phone") || command.includes("कॉलिंग")) {
+    window.location.href = "tel:";
+    return;
+  }
+
+  if (command.includes("message") || command.includes("मैसेज")) {
+    window.location.href = "sms:";
+    return;
+  }
+
+  if (command.includes("play store") || command.includes("प्ले स्टोर")) {
+    window.location.href = "intent://play.google.com/store#Intent;scheme=https;package=com.android.vending;end";
+    return;
+  }
+
+  if (command.includes("spotify")) {
+    window.location.href = "intent://open.spotify.com/#Intent;scheme=https;package=com.spotify.music;end";
+    return;
+  }
+
 // MAYA Expense Commands
 const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
 
