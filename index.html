@@ -139,8 +139,9 @@ localStorage.setItem("maya_session_id", sessionId);
   }
 
   if (command.includes("whatsapp") || command.includes("व्हाट्सएप")) {
-    window.location.href = "intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fwww.whatsapp.com;end";
-    return;
+  window.location.href =
+    "intent://#Intent;scheme=whatsapp;package=com.whatsapp;end";
+  return;
   }
 
   if (command.includes("facebook") || command.includes("फेसबुक")) {
