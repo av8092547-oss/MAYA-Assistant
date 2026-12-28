@@ -124,6 +124,28 @@ async function ask() {
  const sessionId = localStorage.getItem("maya_session_id") || crypto.randomUUID();
 localStorage.setItem("maya_session_id", sessionId);
   if (!message) return;
+ // MAYA Voice App Commands
+const command = message.toLowerCase();
+
+if (command.includes("youtube") || command.includes("यूट्यूब")) {
+  window.location.href = "https://www.youtube.com/";
+  return;
+}
+
+if (command.includes("instagram") || command.includes("इंस्टाग्राम")) {
+  window.location.href = "https://www.instagram.com/";
+  return;
+}
+
+if (command.includes("google") || command.includes("गूगल")) {
+  window.location.href = "https://www.google.com/";
+  return;
+}
+
+if (command.includes("facebook") || command.includes("फेसबुक")) {
+  window.location.href = "https://www.facebook.com/";
+  return;
+}
  
 // MAYA Expense Commands
 const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
