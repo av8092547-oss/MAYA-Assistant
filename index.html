@@ -300,6 +300,7 @@ if (
 
  
 
+
 function startListening() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -309,7 +310,7 @@ function startListening() {
     return;
   }
 
-  const rec = new SR();
+  let rec = new SR();
   rec.lang = "hi-IN";
   rec.continuous = true;
   rec.interimResults = false;
@@ -324,14 +325,15 @@ function startListening() {
     if (
       text.includes("hey maya") ||
       text.includes("हे माया") ||
-      text.includes("है माया")
+      text.includes("माया")
     ) {
+      rec.onend = null;
       rec.stop();
 
       document.getElementById("status").innerText =
-        "जी सर! अब अपना कमांड बोलिए।";
+        "जी सर! अब अपना आदेश बोलिए।";
 
-      speak("जी सर, बताइए।");
+      speak("जी सर, बताइए!");
 
       setTimeout(() => {
         const commandRec = new SR();
@@ -354,15 +356,16 @@ function startListening() {
 
   rec.onerror = () => {
     document.getElementById("status").innerText =
-      "माइक की अनुमति जाँचें।";
+      "माइक में समस्या है। दोबारा शुरू करें।";
   };
 
   rec.onend = () => {
-    // Hotword सुनना बंद
+    // ब्राउज़र बंद होने पर सुनना अपने आप दोबारा शुरू नहीं हो सकता।
   };
 
   rec.start();
 }
+
 
 function openApp(url){
  window.open(url,"_blank");
