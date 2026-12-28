@@ -194,7 +194,44 @@ if (command.includes("whatsapp") || command.includes("व्हाट्सए�
     window.location.href = "intent://open.spotify.com/#Intent;scheme=https;package=com.spotify.music;end";
     return;
   }
+// MAYA Video, Photo and Music Controls
 
+if (
+  command.includes("capcut") ||
+  command.includes("video editor") ||
+  command.includes("वीडियो एडिटर") ||
+  command.includes("वीडियो एडिट")
+) {
+  window.location.href =
+    "https://www.capcut.com/";
+  return;
+}
+
+if (command.includes("vn") || command.includes("वीएन")) {
+  window.location.href =
+    "https://www.vlognow.me/";
+  return;
+}
+
+if (
+  command.includes("photo editor") ||
+  command.includes("फोटो एडिटर") ||
+  command.includes("फोटो एडिट")
+) {
+  window.location.href =
+    "https://play.google.com/store/search?q=photo%20editor&c=apps";
+  return;
+}
+
+if (
+  command.includes("music") ||
+  command.includes("म्यूजिक") ||
+  command.includes("गाना")
+) {
+  window.location.href =
+    "https://open.spotify.com/";
+  return;
+}
 // MAYA Expense Commands
 const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
 
