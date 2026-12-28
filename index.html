@@ -261,6 +261,59 @@ if (
   return;
 }
 
+  // MAYA Finance Manager
+  if (
+    message.includes("कमाई") ||
+    message.includes("आज कमाए") ||
+    message.includes("income")
+  ) {
+    const match = message.match(/\d+/);
+
+    if (match) {
+      const amount = Number(match[0]);
+      let income = JSON.parse(localStorage.getItem("maya_income") || "[]");
+      income.push({ amount: amount, date: new Date().toLocaleDateString("en-IN") });
+      localStorage.setItem("maya_income", JSON.stringify(income));
+
+      const reply = `आपकी ${amount} रुपये की कमाई सेव हो गई है।`;
+      answer.innerText = reply;
+      speak(reply);
+      return;
+    }
+  }
+
+  if (
+    message.includes("बजट") ||
+    message.includes("budget")
+  ) {
+    const match = message.match(/\d+/);
+
+    if (match) {
+      localStorage.setItem("maya_budget", match[0]);
+      const reply = `आपका बजट ${match[0]} रुपये सेव हो गया है।`;
+      answer.innerText = reply;
+      speak(reply);
+      return;
+    }
+  }
+
+  if (
+    message.includes("कुल कमाई") ||
+    message.includes("मेरी बचत") ||
+    message.includes("finance report")
+  ) {
+    const income = JSON.parse(localStorage.getItem("maya_income") || "[]");
+    const totalIncome = income.reduce((sum, item) => sum + item.amount, 0);
+    const totalExpense = getTotalExpense();
+    const savings = totalIncome - totalExpense;
+    const budget = localStorage.getItem("maya_budget") || "सेट नहीं है";
+
+    const reply = `कुल कमाई ${totalIncome} रुपये। कुल खर्च ${totalExpense} रुपये। बचत ${savings} रुपये। आपका बजट ${budget} रुपये है।`;
+    answer.innerText = reply;
+    speak(reply);
+    return;
+  }
+
 // MAYA Routine Commands
 if (
   message.includes("याद रखना") ||
