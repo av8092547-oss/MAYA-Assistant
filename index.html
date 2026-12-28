@@ -234,6 +234,7 @@ if (
 ) {
  window.location.href = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.lemon.lvoverseas;end";
   return;
+ }
 }
 
 if (
@@ -243,7 +244,7 @@ if (
   window.location.href = "https://www.capcut.com/";
   return;
 }
-
+ 
 if (
   command.includes("photo editor") ||
   command.includes("फोटो एडिटर")
@@ -251,7 +252,7 @@ if (
   window.location.href =
     "https://play.google.com/store/search?q=photo%20editor&c=apps";
   return;
-}
+ }
 
 if (
   command.includes("music")
@@ -398,6 +399,7 @@ if (
     speak(reply);
     return;
   }
+}
 
 // MAYA Routine Commands
 if (
@@ -621,7 +623,6 @@ function startListening() {
   rec.start();
 }
 
-
 function openApp(url){
  window.open(url,"_blank");
 }
@@ -732,6 +733,7 @@ function saveWorkout(activity, value, unit) {
     alert("अभी कोई Workout सेव नहीं है।");
     return;
   }
+ }
 
   const list = workouts.map((w, i) =>
     `${i + 1}. ${w.activity}: ${w.value} ${w.unit}`
