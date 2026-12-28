@@ -251,6 +251,29 @@ if (
   window.location.href = "https://music.youtube.com/";
   return;
 }
+ // MAYA Favourite Music Commands
+if (
+  command.includes("मेरे गाने") ||
+  command.includes("फेवरेट गाने") ||
+  command.includes("favourite songs")
+) {
+  window.location.href = "https://music.youtube.com/";
+  return;
+}
+
+if (
+  command.includes("गाना खोजो") ||
+  command.includes("सॉन्ग सर्च") ||
+  command.includes("search song")
+) {
+  const song = message
+    .replace(/गाना खोजो|सॉन्ग सर्च|search song/gi, "")
+    .trim();
+
+  window.location.href =
+    "https://music.youtube.com/search?q=" + encodeURIComponent(song);
+  return;
+}
 // MAYA Expense Commands
 const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
 
