@@ -138,10 +138,10 @@ localStorage.setItem("maya_session_id", sessionId);
     return;
   }
 
-  if (command.includes("whatsapp") || command.includes("व्हाट्सएप")) {
-  window.location.href = "https://wa.me/";
+if (command.includes("whatsapp") || command.includes("व्हाट्सएप")) {
+  window.location.href = "intent://#Intent;scheme=whatsapp;package=com.whatsapp;end";
   return;
-  }
+}
 
   if (command.includes("facebook") || command.includes("फेसबुक")) {
     window.location.href = "intent://www.facebook.com/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com;end";
