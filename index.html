@@ -124,29 +124,35 @@ async function ask() {
  const sessionId = localStorage.getItem("maya_session_id") || crypto.randomUUID();
 localStorage.setItem("maya_session_id", sessionId);
   if (!message) return;
- // MAYA Voice App Commands
-const command = message.toLowerCase();
-
-if (command.includes("youtube") || command.includes("यूट्यूब")) {
-  window.location.href = "https://www.youtube.com/";
-  return;
-}
-
-if (command.includes("instagram") || command.includes("इंस्टाग्राम")) {
-  window.location.href = "https://www.instagram.com/";
-  return;
-}
-
-if (command.includes("google") || command.includes("गूगल")) {
-  window.location.href = "https://www.google.com/";
-  return;
-}
-
-if (command.includes("facebook") || command.includes("फेसबुक")) {
-  window.location.href = "https://www.facebook.com/";
-  return;
-}
  
+  // MAYA Voice App Commands
+  const command = message.toLowerCase();
+
+  if (command.includes("youtube") || command.includes("यूट्यूब")) {
+    window.location.href = "intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fwww.youtube.com;end";
+    return;
+  }
+
+  if (command.includes("instagram") || command.includes("इंस्टाग्राम")) {
+    window.location.href = "intent://www.instagram.com/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com;end";
+    return;
+  }
+
+  if (command.includes("whatsapp") || command.includes("व्हाट्सएप")) {
+    window.location.href = "intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fwww.whatsapp.com;end";
+    return;
+  }
+
+  if (command.includes("facebook") || command.includes("फेसबुक")) {
+    window.location.href = "intent://www.facebook.com/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com;end";
+    return;
+  }
+
+  if (command.includes("google") || command.includes("गूगल")) {
+    window.location.href = "intent://www.google.com/#Intent;scheme=https;package=com.google.android.googlequicksearchbox;S.browser_fallback_url=https%3A%2F%2Fwww.google.com;end";
+    return;
+  }
+
 // MAYA Expense Commands
 const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
 
