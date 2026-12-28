@@ -300,30 +300,68 @@ if (
 
  
 
-function startListening(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startListening() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
- if(!SR){
-  document.getElementById("status").innerText=
-  "इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
-  return;
- }
+  if (!SR) {
+    document.getElementById("status").innerText =
+      "इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
+    return;
+  }
 
- const rec=new SR();
- rec.lang="hi-IN";
- rec.interimResults=false;
- rec.onstart=()=>{
-  document.getElementById("status").innerText="मैं सुन रही हूँ...";
- };
- rec.onresult=(event)=>{
-  document.getElementById("question").value=
-  event.results[0][0].transcript;
-  ask();
- };
- rec.onerror=()=>{
-  document.getElementById("status").innerText="माइक की अनुमति जाँचें।";
- };
- rec.start();
+  const rec = new SR();
+  rec.lang = "hi-IN";
+  rec.continuous = true;
+  rec.interimResults = false;
+
+  document.getElementById("status").innerText =
+    "मैं सुन रही हूँ। बोलिए Hey MAYA ❤️";
+
+  rec.onresult = (event) => {
+    const text = event.results[event.results.length - 1][0]
+      .transcript.toLowerCase();
+
+    if (
+      text.includes("hey maya") ||
+      text.includes("हे माया") ||
+      text.includes("है माया")
+    ) {
+      rec.stop();
+
+      document.getElementById("status").innerText =
+        "जी सर! अब अपना कमांड बोलिए।";
+
+      speak("जी सर, बताइए।");
+
+      setTimeout(() => {
+        const commandRec = new SR();
+        commandRec.lang = "hi-IN";
+        commandRec.continuous = false;
+        commandRec.interimResults = false;
+
+        commandRec.onresult = (e) => {
+          document.getElementById("question").value =
+            e.results[0][0].transcript;
+          ask();
+        };
+
+        commandRec.onend = () => startListening();
+        commandRec.onerror = () => startListening();
+        commandRec.start();
+      }, 1200);
+    }
+  };
+
+  rec.onerror = () => {
+    document.getElementById("status").innerText =
+      "माइक की अनुमति जाँचें।";
+  };
+
+  rec.onend = () => {
+    // Hotword सुनना बंद
+  };
+
+  rec.start();
 }
 
 function openApp(url){
