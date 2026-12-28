@@ -284,6 +284,36 @@ if (
     "https://music.youtube.com/search?q=" + encodeURIComponent(song);
   return;
 }
+ // MAYA Next and Previous Song
+const songLinks = [
+  "https://music.youtube.com/watch?v=MIv34K61UkU",
+  "https://music.youtube.com/watch?v=QWE42x1FBx0",
+  "https://music.youtube.com/watch?v=0PVWLsYHvZo",
+  "https://music.youtube.com/watch?v=zwrZjjvpN5I",
+  "https://music.youtube.com/watch?v=NAVYB9ykpmU",
+  "https://music.youtube.com/watch?v=ac3gczk9OtA",
+  "https://music.youtube.com/watch?v=d4g8PSG1lF8",
+  "https://music.youtube.com/watch?v=nFDjHuW5u-Q",
+  "https://music.youtube.com/watch?v=LaFxyW1aXPQ",
+  "https://music.youtube.com/watch?v=yN2feNhkBao",
+  "https://music.youtube.com/watch?v=V_jp5_VAzXk"
+];
+
+let currentSong = Number(localStorage.getItem("maya_current_song") || 0);
+
+if (command.includes("अगला गाना") || command.includes("next song")) {
+  currentSong = (currentSong + 1) % songLinks.length;
+  localStorage.setItem("maya_current_song", currentSong);
+  window.location.href = songLinks[currentSong];
+  return;
+}
+
+if (command.includes("पिछला गाना") || command.includes("previous song")) {
+  currentSong = (currentSong - 1 + songLinks.length) % songLinks.length;
+  localStorage.setItem("maya_current_song", currentSong);
+  window.location.href = songLinks[currentSong];
+  return;
+}
 // MAYA Expense Commands
 const expenseWords = ["खर्च हुआ", "खर्च हुए", "खर्च किया", "खर्च किए", "खर्चे"];
 
