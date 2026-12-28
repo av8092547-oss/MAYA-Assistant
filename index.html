@@ -226,15 +226,15 @@ if (command.includes("whatsapp") || command.includes("व्हाट्सए�
     window.location.href = "intent://open.spotify.com/#Intent;scheme=https;package=com.spotify.music;end";
     return;
   }
+
 // MAYA Video, Photo and Music Controls
 
 if (
   command.includes("capcut") ||
   command.includes("कैपकट")
 ) {
- window.location.href = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.lemon.lvoverseas;end";
+  window.location.href = "https://www.capcut.com/";
   return;
- }
 }
 
 if (
@@ -244,7 +244,7 @@ if (
   window.location.href = "https://www.capcut.com/";
   return;
 }
- 
+
 if (
   command.includes("photo editor") ||
   command.includes("फोटो एडिटर")
@@ -252,7 +252,7 @@ if (
   window.location.href =
     "https://play.google.com/store/search?q=photo%20editor&c=apps";
   return;
- }
+}
 
 if (
   command.includes("music") ||
@@ -263,6 +263,7 @@ if (
   window.location.href = "https://music.youtube.com/";
   return;
 }
+
  // MAYA Favourite Music Commands
 if (
   command.includes("मेरे गाने") ||
@@ -337,6 +338,7 @@ if (expenseWords.some(word => message.includes(word))) {
     speak(reply);
     return;
   }
+}
 
 if (
   message.includes("कुल खर्च") ||
@@ -346,7 +348,6 @@ if (
   showExpenses();
   return;
 }
-
   // MAYA Finance Manager
   if (
     message.includes("कमाई") ||
@@ -432,12 +433,10 @@ if (
  // MAYA Personal Manager
 if (
   message.includes("काम जोड़ो") ||
-  message.includes("याद रखना") ||
   message.includes("मुझे याद दिलाओ")
 ) {
   const task = message
     .replace("काम जोड़ो", "")
-    .replace("याद रखना", "")
     .replace("मुझे याद दिलाओ", "")
     .trim();
 
